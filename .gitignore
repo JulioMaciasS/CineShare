@@ -1,0 +1,16 @@
+.DS_Store
+
+# Frontend
+/CineShare-frontend/node_modules/
+/CineShare-frontend/dist/
+/CineShare-frontend/.angular/
+
+# Backend
+/CineShare-backend/target/
+/CineShare-backend/data/*.db
+/CineShare-backend/CineShareDB.db
+
+# Env files
+.env
+.env.local
+.env.*.local
