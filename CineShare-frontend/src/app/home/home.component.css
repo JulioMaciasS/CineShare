@@ -1,0 +1,95 @@
+.bannerTitle {
+    width: 100%;
+    height: 80px;
+    color: white; /* Ensure the text color is bright and contrasts with the background */
+    text-shadow: 
+        0 0 50px rgba(255, 255, 255, 0.6), /* Strong glow */
+        0 0 50px rgba(255, 255, 255, 0.4); /* Softer, outer glow */
+    background-color: transparent;
+    backdrop-filter: blur(10px); /* Apply a 10px blur */
+    -webkit-backdrop-filter: blur(10px); /* Support for older versions of Safari */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px; /* Optional: Add padding */
+}
+
+.buttons-container{
+    gap: 1rem;
+    @media screen and (max-width: 600px) {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 0;
+    }
+}
+
+.home-container {
+  min-height: calc(100vh - 80px);
+    height: 100%;
+}
+
+.card-text {
+    color: white;
+}
+/* 
+.card-text:hover {
+  color: black;
+} */
+
+.card-container-custom{
+
+
+    @media screen and (max-width: 850px) {
+ width: 300px;
+    }
+}
+
+.hyperlinks-icons {
+  display:flex;
+}
+
+.col-12-col-md-4-large {
+    display: none;
+  }
+
+.card-shadow {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-shadow:hover {
+  box-shadow: 6px 6px 1px rgb(255, 255, 255);
+  transform: translateY(-10px);
+}
+
+
+  @media (min-width: 850px) {
+    .hyperlinks-icons {
+      display: none;
+    }
+    .col-12-col-md-4-large {
+        display: block;
+      width: 33.333333%;
+    }
+  }
+
+.col-12-col-md-8 {
+  width: 100%;
+}
+
+@media (min-width: 850px) {
+  .col-12-col-md-8 {
+    width: 66.666667%;
+  }
+.card-img {
+  scale: 1.05;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 
+    4px 4px 1px rgba(255, 255, 255); /*Outer Shadow*/
+      transform: translateY(-7px);
+}
+
+}

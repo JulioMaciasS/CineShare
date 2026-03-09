@@ -1,0 +1,129 @@
+<div class="p-5 bg-gray-900 flex flex-col justify-start text-center home-container w-full">
+  <!-- Logged In Section -->
+  <div
+    *ngIf="isLogged"
+    class="flex flex-col justify-center items-center text-white lg:max-w-screen-lg sm:max-w-screen-md w-4/5 mx-auto"
+  >
+    <p class="font-bold text-4xl lg:text-5xl p-2 bg-transparent">
+      Welcome <span class="text-yellow-400">{{ this.authService.currentUserSig()?.username }}</span>! <br />
+      Share Movies and TV Shows Recommendations with Your Friends!
+    </p>
+
+    <!-- My List Button -->
+    <div class="flex buttons-container">
+
+      <!-- Movies Ranking Button -->
+      <button
+        [routerLink]="['/movies-ranking']"
+        class="rounded-lg bg-gray-700 hover:bg-white hover:text-black transition-all duration-500 p-6 mt-8 inline-flex items-center justify-center transform hover:scale-105 w-72 h-44"
+      >
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/10259/10259021.png"
+          alt="Movies Ranking"
+          class="h-36 w-36 mr-5 object-fill"
+        />
+        <p class="text-2xl font-semibold text-center">Movies<br>Ranking</p>
+      </button>
+
+      <!-- My List Button -->
+      <button
+        [routerLink]="['/my-list']"
+        class="rounded-lg bg-gray-700 hover:bg-white hover:text-black transition-all duration-500 p-6 mt-8 inline-flex items-center justify-center transform hover:scale-105 w-72 h-44"
+      >
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/4831/4831192.png"
+          alt="My List"
+          class="h-36 w-36 mr-5 object-fill"
+        />
+        <p class="text-2xl font-semibold">MyList</p>
+      </button>
+    
+      
+    </div>
+
+  <div style="max-width: 600px;">
+  <div class="container-fluid mt-5 cursor-pointer">
+    <div class="d-flex justify-content-center">
+      <div class="card mb-3 card-shadow rounded-2xl bg-gray-800 hover:bg-gray-600 card-text transition-all duration-500 card-container-custom">
+        <div class="row no-gutters">
+            <div class="col-12-col-md-4-large">
+            <img src="juliotech.png" class="img-fluid card-img rounded-start rounded-2xl" alt="juliotech logo">
+          </div>
+          <div class="col-12-col-md-8">
+            <div class="card-body">
+              <h5 class="card-title text-2xl font-semibold">Local Snapshot Build</h5>
+              <p class="text-xl font-normal text-gray-200">This shared version is configured for local review, portfolio screenshots, and code walkthroughs.</p>
+            <div class="flex flex-row gap-2 hyperlinks-icons w-full justify-center mt-4">
+              <i class="bi bi-laptop"></i>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+  <!-- Not Logged In Section -->
+  <div
+    *ngIf="!isLogged"
+    class="flex flex-col justify-center items-center text-white lg:max-w-screen-lg sm:max-w-screen-md w-4/5 mx-auto"
+  >
+    <p class="font-bold text-4xl lg:text-5xl p-2 bg-transparent">
+      Register Now to Discover Amazing <br />
+      Movies and TV Shows!
+    </p>
+
+    <!-- Promo Image -->
+    <div
+      class="rounded-lg bg-gray-700 hover:bg-white hover:text-black transition-all duration-500 p-4 mt-8"
+    >
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/4831/4831192.png"
+        alt="Share"
+        class="h-36 w-36 rounded-lg"
+      />
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-row mt-6 space-x-4">
+      <button
+        (click)="router.navigateByUrl('/login')"
+        class="rounded-lg bg-gray-700 hover:bg-white hover:text-black transition-all duration-500 p-3 w-36 transform hover:scale-105"
+      >
+        <p class="text-2xl font-semibold">Login</p>
+      </button>
+      <button
+        (click)="router.navigateByUrl('/register')"
+        class="rounded-lg bg-gray-700 hover:bg-white hover:text-black transition-all duration-500 p-3 w-36 transform hover:scale-105"
+      >
+        <p class="text-2xl font-semibold">Register</p>
+      </button>
+    </div>
+
+
+<!-- Bottom Card -->
+  <div style="max-width: 600px;">
+  <div class="container-fluid mt-5 cursor-pointer">
+    <div class="d-flex justify-content-center">
+      <div class="card mb-3 card-shadow rounded-2xl bg-gray-800 hover:bg-gray-600 card-text transition-all duration-500 card-container-custom">
+        <div class="row no-gutters">
+            <div class="col-12-col-md-4-large">
+            <img src="juliotech.png" class="img-fluid card-img rounded-start rounded-2xl" alt="juliotech logo">
+          </div>
+          <div class="col-12-col-md-8">
+            <div class="card-body">
+              <h5 class="card-title text-2xl font-semibold">Local Snapshot Build</h5>
+              <p class="text-xl font-normal text-gray-200">Use the README and Docker setup in this repository to explore the app locally.</p>
+            <div class="flex flex-row gap-2 hyperlinks-icons w-full justify-center mt-4">
+              <i class="bi bi-journal-code"></i>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

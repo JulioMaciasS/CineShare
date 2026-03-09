@@ -1,0 +1,60 @@
+<div class="bg-gray-900" style="height: 100vh;">
+<div class="container text-white p-3" style="width: 300px;">
+    <h2>Register</h2>
+    <form [formGroup]="registerForm" class="mt-2" (ngSubmit)="onSubmit()">
+        
+        <div class="form-group p-1">
+            <label for="userName">User Name:</label>
+            <input id="userName" type="text" formControlName="userName" class="form-control">
+            <div *ngIf="registerForm.get('userName')?.touched && registerForm.get('userName')?.invalid" class="text-danger">
+              <div *ngIf="registerForm.get('userName')?.errors?.['required']">User Name is required.</div>
+              <div *ngIf="registerForm.get('userName')?.errors?.['minlength']">User Name must be at least 6 characters long.</div>
+            </div>
+          </div>
+          
+
+        
+      <div class="form-group p-1">
+        <label for="email">Email:</label>
+        <input id="email" type="email" formControlName="email" class="form-control">
+        <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="text-danger">
+          <div *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</div>
+          <div *ngIf="registerForm.get('email')?.errors?.['email']">Please enter a valid email.</div>
+        </div>
+      </div>
+  
+      <div class="form-group p-1">
+        <label for="password">Password:</label>
+        <input id="password" type="password" formControlName="password" class="form-control">
+        <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="text-danger">
+          <div *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</div>
+          <div *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters long.</div>
+        </div>
+      </div>
+  
+      <div class="form-group p-1">
+        <label for="confirmPassword">Confirm Password:</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" class="form-control">
+        <div *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid" class="text-danger">
+          <div *ngIf="registerForm.errors?.['mismatch']">Passwords do not match.</div>
+          <div *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">Confirm password is required.</div>
+        </div>
+      </div>
+  <div class="m-1 mt-2" >
+      <button 
+      type="submit" 
+      [disabled]="registerForm.invalid" 
+      class="bg-amber-500 text-white  p-1.5 rounded-md hover:bg-amber-600"
+      [ngClass]="{'cursor-not-allowed': registerForm.invalid, 'bg-gray-700 hover:bg-slate-600': registerForm.invalid}">
+      Register
+    </button>
+
+    <div class="alert alert-warning alert-dismissible fade show mt-6" role="alert">
+      <strong>Warning</strong> <br/>Website under development. Please do not use real email or password.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+</div>
+    </form>
+  </div>
+</div>

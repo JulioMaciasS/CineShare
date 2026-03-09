@@ -1,0 +1,111 @@
+<div class="bg-gray-900 flex flex-col justify-start text-center" style="min-height: 100vh; height: 100%;">
+  <div class="bannerTitle flex flex-col justify-center bg-black bg-opacity-50">
+    <h1 class="text-2xl font-bold text-white">Ranking 🏆</h1>
+  </div>
+
+  <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 p-4">
+    <li *ngFor="let movie of movies" class="flex flex-col justify-start text-center bg-gray-700 rounded-lg shadow-sm max-w-xs min-w-xs mx-auto">
+      <div class="p-2">
+        <img
+          [src]="movie.url"
+          class="rounded-xl shadow-md"
+          style="width: 300px; height: 200px; object-fit: fill;"
+          alt="{{movie.title}}"
+        />
+           <!-- Like button -->
+           <button (click)="likeMovie(movie)" class="text-white p-3">
+            <i class="bi bi-hand-thumbs-up"></i>
+            <!-- <i class="bi" [ngClass]="{'bi-hand-thumbs-up-fill': movie.liked, 'bi-hand-thumbs-up': !movie.liked}"></i> -->
+            <span>{{ movie.likes }} Likes</span>
+          </button>
+        <h1 class="text-xl font-bold p-3 text-white">{{ movie.title }} <span class="text-amber-600">{{ movie.rating }}/10</span></h1>
+        <p class="text-white p-3 text-lg">{{ movie.description }}</p>
+        
+     
+      </div>
+    </li>
+  </ul>
+  
+  
+  
+
+  <div *ngIf="newMovieForm" class="p-4 flex flex-col justify-center self-center text-center" style="width: 300px;">
+    <h1 class="text-2xl text-white mb-4">Post a New Review</h1>
+    <form [formGroup]="movieForm" (ngSubmit)="addNewMovie()" class="flex flex-col items-center">
+      
+      <!-- Movie URL -->
+      <div class="mb-4 w-full">
+        <label for="url" class="block text-white mb-2">Movie URL:</label>
+        <input type="text" id="url" formControlName="url" class="p-2 rounded-md border border-gray-300 w-full" />
+        <div *ngIf="movieForm.get('url')?.touched && movieForm.get('url')?.invalid" class="text-red-500">
+          <div *ngIf="movieForm.get('url')?.errors?.['required']">URL is required.</div>
+          <div *ngIf="movieForm.get('url')?.errors?.['pattern']">Please enter a valid URL.</div>
+        </div>
+      </div>
+      
+      <!-- Movie Title -->
+      <div class="mb-4 w-full">
+        <label for="title" class="block text-white mb-2">Title:</label>
+        <input type="text" id="title" formControlName="title" class="p-2 rounded-md border border-gray-300 w-full" />
+        <div *ngIf="movieForm.get('title')?.['touched'] && movieForm.get('title')?.invalid" class="text-red-500">
+          <div *ngIf="movieForm.get('title')?.errors?.['required']">Title is required.</div>
+        </div>
+      </div>
+      
+      <!-- Movie Rating -->
+      <div class="mb-4 w-full">
+        <label for="rating" class="block text-white mb-2">Rating (1-10):</label>
+        <input type="number" id="rating" formControlName="rating" class="p-2 rounded-md border border-gray-300 w-full" />
+        <div *ngIf="movieForm.get('rating')?.touched && movieForm.get('rating')?.invalid" class="text-red-500">
+          <div *ngIf="movieForm.get('rating')?.errors?.['required']">Rating is required.</div>
+          <div *ngIf="movieForm.get('rating')?.errors?.['min']">Rating must be at least 1.</div>
+          <div *ngIf="movieForm.get('rating')?.errors?.['max']">Rating cannot exceed 10.</div>
+        </div>
+      </div>
+      
+
+  <div class="mb-4 w-full">
+
+  <!-- Movie Description -->
+  <label for="description" class="block text-white mb-2">Description:</label>
+  <textarea
+    id="description"
+    formControlName="description"
+    class="p-2 rounded-md border border-gray-300 w-full h-40"
+    minlength="5"
+    maxlength="150"
+  ></textarea>
+  
+  <div *ngIf="almostMaxDescription" class="text-sm text-gray-400 mt-1">
+    {{ 150 - descriptionLength }} characters remaining
+  </div>
+  
+  <div *ngIf="movieForm.get('description')?.touched && movieForm.get('description')?.invalid" class="text-red-500">
+    <div *ngIf="movieForm.get('description')?.errors?.['required']">Description is required.</div>
+    <div *ngIf="movieForm.get('description')?.errors?.['minlength']">Description must be at least 5 characters long.</div>
+    <div *ngIf="movieForm.get('description')?.errors?.['maxlength']">Description cannot exceed 150 characters.</div>
+  </div>
+</div>
+
+
+      
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="movieForm.invalid" class="bg-amber-500 text-white p-2 rounded-md hover:bg-amber-600">Add Movie</button>
+    </form>
+  
+    <!-- Close Form Button -->
+    <button class="m-4 addButton" (click)="closeMovieForm()">
+      <i class="bi bi-x text-3xl text-white"></i>
+    </button>
+  </div>
+  
+  <!-- Message for No Movies -->
+  <p *ngIf="movies?.length === 0" class="text-white fs-2 p-4">Add some content to your list!</p>
+  
+  <!-- Button to Open Form -->
+  <div *ngIf="!newMovieForm">
+    <button class="m-4 addButton" (click)="createNewMovie()">
+      <i class="bi bi-plus-square text-3xl text-white"></i>
+    </button>
+  </div>
+  

@@ -1,0 +1,56 @@
+<div class="navBar w-screen h-20 flex items-center justify-around bg-gradient-to-r from-amber-600 to-amber-700">
+  <!-- Left image -->
+  <div class="w-full">
+    <div class="hover:cursor-pointer" [routerLink]="['/']">
+<h1 class="italic text-3xl text-white font-bold h-10 ml-10 flex flex-col justify-center " >CineShare</h1>
+      <!-- <img src="images/CineShare.png" alt="logo" class="h-10 ml-10"> -->
+    </div>
+  </div>
+
+  <!-- Navigation links -->
+  <div class="navMenu">
+
+          <!--Hamburger Menu-->
+    <div class="hMenuContainer">
+      <i class="hMenu {{menuIcon}} hover:cursor-pointer w-20 h-20 text-5xl" (click)="openMenu()"></i>
+    </div>
+
+    <!--Mobile Menu-->
+    <div class="text-white h-20 overflow-hidden" [class.mobileMenu]="menuValue" [class.hMobileMenu]="!menuValue">
+
+      <ul class="rMenu">
+        <li
+          class="mMenuButton hover:cursor-pointer hover:bg-white hover:text-slate-700 duration-500 h-full flex flex-col justify-center text-center w-20" (click)="closeMenu()"
+          [routerLink]="['/']">
+          Home
+        </li>
+        <li *ngIf="this.authService.isUserLogged()"
+          class="mMenuButton hover:cursor-pointer hover:bg-white hover:text-slate-700 duration-500 h-full flex flex-col justify-center text-center w-20" (click)="closeMenu()"
+          [routerLink]="['/movies-ranking']">
+          Movies Ranking
+        </li>
+        <li *ngIf="this.authService.isUserLogged()"
+        class="mMenuButton hover:cursor-pointer hover:bg-white hover:text-slate-700 duration-500 h-full flex flex-col justify-center text-center w-20" (click)="closeMenu()"
+        [routerLink]="['/my-list']">
+        My List
+      </li>
+        <li *ngIf="this.authService.isUserLogged()" class="mMenuButton h-full flex flex-col justify-center text-center w-20">
+        <img class="h-16 w-16 self-center hover:cursor-pointer hover:scale-110 duration-500" alt="avatar" src="https://cdn-icons-png.flaticon.com/512/6596/6596121.png">
+      </li>
+      <li
+      class="mMenuButton hover:cursor-pointer hover:bg-white hover:text-amber-600 duration-500 h-full flex flex-col justify-center text-center w-20" (click)="closeMenu()" (click)="logout()"
+      >
+      {{isLogged()}}
+    </li>
+    <li
+    *ngIf="!this.authService.isUserLogged()"
+    class="mMenuButton hover:cursor-pointer hover:bg-white hover:text-amber-600 duration-500 h-full flex flex-col justify-center text-center w-20" (click)="closeMenu()"
+    [routerLink]="['/register']"
+    >
+    Register
+  </li>
+      </ul>
+    </div>
+
+  </div>
+</div>

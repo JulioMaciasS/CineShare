@@ -1,0 +1,11 @@
+.bannerTitle{
+    width: 100%;
+    height: 80px;
+    backdrop-filter: blur(10px); /* Apply a 10px blur */
+    -webkit-backdrop-filter: blur(10px); /* Support for older versions of Safari */
+}
+
+.addButton:hover{
+        transform: scale(1.2);
+        transition: transform 0.5s ease-in-out;
+}
