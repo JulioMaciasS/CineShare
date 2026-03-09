@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./CineShare-backend
+    container_name: cineshare-backend
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-Q2luZVNoYXJlLWxvY2FsLWRlbW8tanV0LXNlY3JldC1jaGFuZ2UtbWU=}
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-http://localhost:4200,http://localhost:4000}
+      APP_DATABASE_PATH: ${APP_DATABASE_PATH:-/data/CineShare.db}
+      SERVER_PORT: ${SERVER_PORT:-5000}
+    ports:
+      - "5000:5000"
+    volumes:
+      - cineshare-db:/data
+
+  frontend:
+    build:
+      context: ./CineShare-frontend
+    container_name: cineshare-frontend
+    depends_on:
+      - backend
+    environment:
+      PORT: 4000
+    ports:
+      - "4000:4000"
+
+volumes:
+  cineshare-db:
